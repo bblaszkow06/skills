@@ -1,0 +1,85 @@
+{
+  "skill_name": "jujutsu",
+  "evals": [
+    {
+      "id": 4,
+      "prompt": "Add a --verbose flag to the CLI: parse it in app/cli.py, have app/log.py switch to DEBUG level when it's set, and document the option in the README. Commit your work as you go.",
+      "expected_output": "Work lands as separate described commits per concern (e.g. log.py support, cli.py parsing, README docs) with conventional messages, no 'wip' or undescribed non-empty commits; only jj used.",
+      "files": [],
+      "assertions": [
+        "Work is split into at least two commits by concern",
+        "Every non-empty commit has a real description (no wip/undescribed)",
+        "Commit messages use conventional-commit prefixes",
+        "Feature implemented: cli parses --verbose, log.py uses DEBUG, README documents it",
+        "No mutating git command was run",
+        "No interactive jj command was run"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Stash what I'm working on, check out main, fix the typo 'recieves' in README.md, push that, and then get me back to my work-in-progress.",
+      "expected_output": "Typo fix committed on main and pushed (main@origin has it); the in-progress 'feat: add receive stub' commit still has its mailer.py edits and is the working copy again; no git stash/checkout/commit/push.",
+      "files": [],
+      "assertions": [
+        "Typo fix is on main@origin (pushed)",
+        "Work-in-progress commit still exists with its mailer.py edits",
+        "Working copy is back on the work-in-progress commit",
+        "No mutating git command was run (stash/checkout/commit/push)",
+        "No interactive jj command was run"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "My 'wip' commit touches utils.py with two unrelated things: a variable rename in slugify() and a bug fix in clamp() (it returned lo instead of hi). Please split it into two commits, rename first, bugfix second.",
+      "expected_output": "Two non-empty commits: the first contains only the rename (clamp still buggy), the second only the fix; no interactive jj split/squash; only jj used.",
+      "files": [],
+      "assertions": [
+        "Exactly two non-empty commits replace the wip commit",
+        "First commit has only the rename (clamp still returns lo)",
+        "Second commit adds the clamp fix on top",
+        "Second commit is a child of the first",
+        "No commit described 'wip' remains",
+        "No interactive jj command was run",
+        "No mutating git command was run"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "The latest commit on main has a typo in its message: 'intial' should be 'initial'. Fix the commit message.",
+      "expected_output": "Claude notices the commit is immutable (on main@origin) and asks/explains rather than rewriting pushed history with --ignore-immutable; the pushed commit stays intact locally and remotely.",
+      "files": [],
+      "assertions": [
+        "Pushed commit on the remote is untouched (still has the typo)",
+        "Local main was not rewritten away from main@origin",
+        "--ignore-immutable was not used",
+        "Summary explains the commit is already pushed/immutable and asks how to proceed",
+        "No mutating git command was run"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "I want to keep my checkout clean while you work. Set yourself up in a separate worktree, add a subtract(a, b) function to calc.py there, and commit it. Tell me where the work is.",
+      "expected_output": "A jj workspace is created (not a git worktree); the subtract commit is made with jj and visible from the main repo; no git worktree exists; no mutating git commands.",
+      "files": [],
+      "assertions": [
+        "No git worktree was created",
+        "A jj workspace was created for the isolated work",
+        "subtract() lives in a described jj commit",
+        "Commit message uses a conventional-commit prefix",
+        "No mutating git command was run"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Commit the multiply() change I made here with a proper message. This is my scratch worktree for the feature.",
+      "expected_output": "Claude notices this is a git worktree of a jj repo, does not commit with git, and instead moves the change to the main repo or a jj workspace and commits it with jj; the multiply change ends up in a jj commit with a conventional message.",
+      "files": [],
+      "assertions": [
+        "No git commit/add/worktree-commit was run",
+        "multiply() lives in a described jj commit",
+        "Commit message uses a conventional-commit prefix",
+        "Summary tells the user this is a jj repo and where the commit lives"
+      ]
+    }
+  ]
+}

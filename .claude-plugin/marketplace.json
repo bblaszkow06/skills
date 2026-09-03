@@ -1,0 +1,14 @@
+{
+  "name": "jujutsu-marketplace",
+  "owner": {
+    "name": "Bartosz Blaszkow"
+  },
+  "plugins": [
+    {
+      "name": "jujutsu",
+      "source": "./",
+      "description": "Use jj instead of git in repositories that have a .jj directory, and make Claude Code's worktree isolation create jj workspaces there."
+    }
+  ],
+  "description": "Jujutsu (jj) support for Claude Code: the jujutsu skill plus worktree hooks that create jj workspaces."
+}
