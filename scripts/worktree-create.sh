@@ -30,12 +30,15 @@ if root=$(jj root 2>/dev/null); then
   # Outside the repo: a nested workspace would let git discover the parent
   # colocated checkout, which Claude Code refuses as an isolation escape.
   dir="$HOME/.claude/worktrees/$(basename "$root")/$name"
+  # Idempotent: user-level and plugin-level hooks may both fire for one request.
+  if [ -d "$dir/.jj" ]; then echo "$dir"; exit 0; fi
   mkdir -p "$(dirname "$dir")"
   # Base: parent of the current working-copy commit (same as worktree.baseRef "head").
   jj workspace add --name "$name" "$dir" >&2
 else
   root=$(git rev-parse --show-toplevel)
   dir="$root/.claude/worktrees/$name"
+  if [ -e "$dir/.git" ]; then echo "$dir"; exit 0; fi
   mkdir -p "$root/.claude/worktrees"
   git worktree add -b "$name" "$dir" HEAD >&2
 fi
