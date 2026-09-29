@@ -1,9 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-  "name": "jujutsu",
-  "displayName": "Jujutsu (jj)",
-  "version": "0.1.0",
-  "description": "Use jj instead of git in repositories that have a .jj directory, and make Claude Code's worktree isolation create jj workspaces there.",
+  "name": "bblaszkow-skills",
+  "displayName": "bblaszkow skills",
+  "version": "0.2.0",
+  "description": "Personal Claude Code skills and hooks. Includes jujutsu (jj) support: a skill for repos with a .jj directory and worktree hooks that create jj workspaces.",
   "author": { "name": "Bartosz Blaszkow" },
-  "keywords": ["jujutsu", "jj", "version-control", "worktree", "workspace"]
+  "keywords": ["skills", "jujutsu", "jj", "version-control", "worktree", "workspace"]
 }
