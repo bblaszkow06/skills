@@ -64,6 +64,15 @@ references (not copies) to existing specs, plans, issues, commits and diffs,
 and secrets/PII redacted. The optional argument tailors the doc to the next
 session's focus.
 
+### grill-me
+
+Model- or user-invoked (`/bblaszkow:grill-me`, or "grill me on ...").
+Interviews the user about a plan, decision, or idea as a design tree, asking
+every question whose prerequisites are settled in one numbered round with a
+recommended answer each. Facts are looked up by sub-agents instead of asked;
+decisions are left to the user. Ends when no open branches remain and the user
+confirms shared understanding.
+
 ## Install
 
 ```
