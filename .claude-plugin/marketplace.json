@@ -1,11 +1,11 @@
 {
-  "name": "bblaszkow",
+  "name": "bblaszkow-skills",
   "owner": {
     "name": "Bartosz Blaszkow"
   },
   "plugins": [
     {
-      "name": "bblaszkow-skills",
+      "name": "bblaszkow",
       "source": "./",
       "description": "Personal Claude Code skills and hooks. Includes jujutsu (jj) support: a skill for repos with a .jj directory and worktree hooks that create jj workspaces."
     }

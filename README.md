@@ -7,14 +7,14 @@ them need), served from a single-plugin marketplace.
 
 ```
 .claude-plugin/
-  plugin.json        plugin manifest (name: bblaszkow-skills)
-  marketplace.json   marketplace manifest (name: bblaszkow)
+  plugin.json        plugin manifest (name: bblaszkow)
+  marketplace.json   marketplace manifest (name: bblaszkow-skills)
 skills/<name>/       one directory per skill: SKILL.md, references/, evals/
 hooks/hooks.json     plugin hooks
 scripts/             scripts the hooks call
 ```
 
-Skills are invoked as `bblaszkow-skills:<name>`.
+Skills are invoked as `/bblaszkow:<name>`.
 
 ### Adding a skill
 
@@ -23,7 +23,7 @@ Skills are invoked as `bblaszkow-skills:<name>`.
    in `skills/<name>/evals/evals.json`.
 3. Add a section below describing it.
 4. Bump `version` in `.claude-plugin/plugin.json`, then
-   `claude plugin update bblaszkow-skills@bblaszkow` (the installed copy is a
+   `claude plugin update bblaszkow@bblaszkow-skills` (the installed copy is a
    cache snapshot, not a link).
 
 ## Skills
@@ -59,5 +59,5 @@ Skills are invoked as `bblaszkow-skills:<name>`.
 
 ```
 claude plugin marketplace add <this-repo-url-or-path>
-claude plugin install bblaszkow-skills@bblaszkow
+claude plugin install bblaszkow@bblaszkow-skills
 ```
