@@ -7,7 +7,7 @@
     {
       "name": "bblaszkow",
       "source": "./",
-      "description": "Personal Claude Code skills and hooks. Includes jujutsu (jj) support: a skill for repos with a .jj directory and worktree hooks that create jj workspaces."
+      "description": "Personal Claude Code skills and hooks: jujutsu (jj) support with worktree hooks that create jj workspaces, and handoff for passing a session to a fresh agent."
     }
   ],
   "description": "Bartosz Blaszkow's Claude Code skills."

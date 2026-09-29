@@ -55,6 +55,15 @@ Skills are invoked as `/bblaszkow:<name>`.
   git-phrased requests, hunk-level split, amending a pushed commit, isolated
   work, being dropped inside a git worktree of a jj repo.
 
+### handoff
+
+User-invoked only (`/bblaszkow:handoff [what the next session is for]`).
+Writes a handoff document summarising the conversation to the OS temp
+directory so a fresh agent can continue: suggested skills for the next agent,
+references (not copies) to existing specs, plans, issues, commits and diffs,
+and secrets/PII redacted. The optional argument tailors the doc to the next
+session's focus.
+
 ## Install
 
 ```
