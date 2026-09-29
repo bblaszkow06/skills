@@ -73,6 +73,12 @@ recommended answer each. Facts are looked up by sub-agents instead of asked;
 decisions are left to the user. Ends when no open branches remain and the user
 confirms shared understanding.
 
+### wtf
+
+User-invoked only (`/bblaszkow:wtf`). Tells the agent its last message did
+not land and asks for a re-pitch with a little context, in ASD-STE100
+Simplified Technical English.
+
 ## Install
 
 ```
