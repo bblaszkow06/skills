@@ -5,8 +5,8 @@
   },
   "plugins": [
     {
-      "name": "bblaszkow",
-      "source": "./plugins/bblaszkow",
+      "name": "bb",
+      "source": "./plugins/bb",
       "description": "Personal Claude Code skills and hooks: jujutsu (jj) support with worktree hooks that create jj workspaces, handoff for passing a session to a fresh agent, grill-me for stress-testing a plan, and wtf for re-pitching a message that did not land."
     }
   ],

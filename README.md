@@ -5,7 +5,7 @@ Personal Claude Code plugins, served from one marketplace
 
 ## Plugins
 
-- **[bblaszkow](plugins/bblaszkow/README.md)**: general skills and hooks.
+- **[bb](plugins/bb/README.md)**: general skills and hooks.
   jujutsu (jj) support with worktree hooks that create jj workspaces,
   handoff for passing a session to a fresh agent, grill-me for stress-testing
   a plan, and wtf for re-pitching a message that did not land. No Herdr
@@ -24,7 +24,7 @@ plugins/<plugin>/                 one directory per plugin
 plans/                            local work-in-progress plans (gitignored)
 ```
 
-Plugins reference each other only by skill name (`bblaszkow:jujutsu`);
+Plugins reference each other only by skill name (`bb:jujutsu`);
 scripts shared between plugins are reached via `PATH`, not
 `${CLAUDE_PLUGIN_ROOT}`.
 
@@ -48,11 +48,11 @@ workspace that sits on `main`:
 ```
 jj workspace add --name release ~/projects/claude/bblaszkow-skills-release -r main
 claude plugin marketplace add ~/projects/claude/bblaszkow-skills-release
-claude plugin install bblaszkow@bblaszkow-skills
+claude plugin install bb@bblaszkow-skills
 ```
 
 Everything else that runs live points there too: the user-level worktree
-hooks in `~/.claude/settings.json` (see the bblaszkow README) and any
+hooks in `~/.claude/settings.json` (see the bb README) and any
 symlinks into `~/.local/bin` or `~/.config/herdr-app/mods/`.
 
 To release, move `main` and put the release workspace on it:

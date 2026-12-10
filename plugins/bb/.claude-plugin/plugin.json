@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-  "name": "bblaszkow",
-  "displayName": "bblaszkow",
-  "version": "0.7.0",
+  "name": "bb",
+  "displayName": "bb",
+  "version": "0.8.0",
   "description": "Personal Claude Code skills and hooks: jujutsu (jj) support with worktree hooks that create jj workspaces, handoff for passing a session to a fresh agent, grill-me for stress-testing a plan, and wtf for re-pitching a message that did not land.",
   "author": {
     "name": "Bartosz Blaszkow"

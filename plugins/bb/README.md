@@ -1,4 +1,4 @@
-# bblaszkow
+# bb
 
 General personal skills and hooks: jujutsu (jj) support, including worktree
 hooks that create jj workspaces, plus handoff, grill-me and wtf. Nothing here
@@ -7,18 +7,18 @@ depends on Herdr.
 ## Layout
 
 ```
-.claude-plugin/plugin.json   plugin manifest (name: bblaszkow)
+.claude-plugin/plugin.json   plugin manifest (name: bb)
 skills/<name>/               one directory per skill: SKILL.md, references/, evals/
 hooks/hooks.json             plugin hooks
 scripts/                     scripts the hooks call
 ```
 
-Skills are invoked as `/bblaszkow:<name>`.
+Skills are invoked as `/bb:<name>`.
 
 ## Install
 
 ```
-claude plugin install bblaszkow@bblaszkow-skills
+claude plugin install bb@bblaszkow-skills
 ```
 
 See the [repo README](../../README.md) for adding the marketplace.
@@ -43,7 +43,7 @@ See the [repo README](../../README.md) for adding the marketplace.
 
   `claude --worktree` at startup ignores plugin hooks, so to cover it too,
   add the same two hooks to `~/.claude/settings.json` pointing at
-  `plugins/bblaszkow/scripts/worktree-{create,remove}.sh` in the release
+  `plugins/bb/scripts/worktree-{create,remove}.sh` in the release
   workspace (see the repo README). The create script is idempotent, so the
   double fire from both sources is harmless.
 
@@ -55,7 +55,7 @@ See the [repo README](../../README.md) for adding the marketplace.
 
 ### handoff
 
-User-invoked only (`/bblaszkow:handoff [what the next session is for]`).
+User-invoked only (`/bb:handoff [what the next session is for]`).
 Writes a handoff document summarising the conversation to the OS temp
 directory so a fresh agent can continue: suggested skills for the next agent,
 references (not copies) to existing specs, plans, issues, commits and diffs,
@@ -64,7 +64,7 @@ session's focus.
 
 ### grill-me
 
-Model- or user-invoked (`/bblaszkow:grill-me`, or "grill me on ...").
+Model- or user-invoked (`/bb:grill-me`, or "grill me on ...").
 Interviews the user about a plan, decision, or idea as a design tree, asking
 every question whose prerequisites are settled in one numbered round with a
 recommended answer each. Facts are looked up by sub-agents instead of asked;
@@ -73,6 +73,6 @@ confirms shared understanding.
 
 ### wtf
 
-User-invoked only (`/bblaszkow:wtf`). Tells the agent its last message did
+User-invoked only (`/bb:wtf`). Tells the agent its last message did
 not land and asks for a re-pitch with a little context, in ASD-STE100
 Simplified Technical English.
