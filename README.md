@@ -38,7 +38,14 @@ scripts shared between plugins are reached via `PATH`, not
 4. Bump `version` in the plugin's `.claude-plugin/plugin.json`
    (bookkeeping: `claude plugin list` shows it), then release.
 
-## Install and release
+## Install
+
+```
+claude plugin marketplace add bblaszkow06/skills
+claude plugin install bb@bblaszkow-skills
+```
+
+## Local development and release
 
 A marketplace added by local path loads its plugins in place: an edit
 reaches every new session (and running ones on `/reload-plugins`). So the
@@ -55,12 +62,18 @@ Everything else that runs live points there too: the user-level worktree
 hooks in `~/.claude/settings.json` (see the bb README) and any
 symlinks into `~/.local/bin` or `~/.config/herdr-app/mods/`.
 
-To release, move `main` and put the release workspace on it:
+To release, move `main`, tag it, and put the release workspace on it:
 
 ```
 jj bookmark set main -r <change>
+jj tag set v<YY>.<M>.<MICRO> -r main
 jj -R ~/projects/claude/bblaszkow-skills-release new main
 ```
+
+Tags are calendar versions for the whole marketplace: two-digit year,
+unpadded month, and a counter that starts at 0 each month (`v26.12.0`,
+`v26.12.1`, `v27.1.0`). Each plugin keeps its own semver in its
+`plugin.json`.
 
 Roll back with `jj -R ~/projects/claude/bblaszkow-skills-release new <older-change>`.
 Try an unreleased plugin in one session with
