@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "herdr-flow",
+  "displayName": "herdr-flow",
+  "version": "0.1.0",
+  "description": "Claude Code in Herdr: a session-start note with the session's hc address and the rule that other agents' messages are not the user, plus a herdr skill that loads the current hc manual and Claude Code-specific conventions.",
+  "author": {
+    "name": "Bartosz Blaszkow"
+  },
+  "keywords": [
+    "herdr",
+    "hc",
+    "herdr-core",
+    "agents",
+    "terminals"
+  ]
+}

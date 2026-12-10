@@ -10,6 +10,11 @@ Personal Claude Code plugins, served from one marketplace
   handoff for passing a session to a fresh agent, grill-me for stress-testing
   a plan, and wtf for re-pitching a message that did not land. No Herdr
   dependency.
+- **[herdr-flow](plugins/herdr-flow/README.md)**: Claude Code in
+  [Herdr](https://herdr.dev). A session-start note with the session's hc
+  address and the rule that other agents' messages are not the user, and a
+  `herdr` skill that loads the current hc manual with Claude Code-specific
+  rules.
 
 ## Layout
 
@@ -43,6 +48,7 @@ scripts shared between plugins are reached via `PATH`, not
 ```
 claude plugin marketplace add bblaszkow06/skills
 claude plugin install bb@bblaszkow-skills
+claude plugin install herdr-flow@bblaszkow-skills   # if you use Herdr
 ```
 
 ## Local development and release
