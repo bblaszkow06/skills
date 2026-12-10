@@ -21,7 +21,7 @@ plugins/<plugin>/                 one directory per plugin
   skills/<name>/                  SKILL.md, references/, evals/
   hooks/hooks.json                plugin hooks
   scripts/                        scripts the hooks call
-plans/                            work-in-progress plans
+plans/                            local work-in-progress plans (gitignored)
 ```
 
 Plugins reference each other only by skill name (`bblaszkow:jujutsu`);
@@ -35,13 +35,33 @@ scripts shared between plugins are reached via `PATH`, not
 2. Put long-form material in `skills/<name>/references/` and eval scenarios
    in `skills/<name>/evals/evals.json`.
 3. Describe it in the plugin's README.
-4. Bump `version` in the plugin's `.claude-plugin/plugin.json`, then
-   `claude plugin update <plugin>@bblaszkow-skills` (the installed copy is a
-   cache snapshot, not a link).
+4. Bump `version` in the plugin's `.claude-plugin/plugin.json`
+   (bookkeeping: `claude plugin list` shows it), then release.
 
-## Install
+## Install and release
+
+A marketplace added by local path loads its plugins in place: an edit
+reaches every new session (and running ones on `/reload-plugins`). So the
+marketplace is not added from the dev checkout but from a second jj
+workspace that sits on `main`:
 
 ```
-claude plugin marketplace add <this-repo-url-or-path>
+jj workspace add --name release ~/projects/claude/bblaszkow-skills-release -r main
+claude plugin marketplace add ~/projects/claude/bblaszkow-skills-release
 claude plugin install bblaszkow@bblaszkow-skills
 ```
+
+Everything else that runs live points there too: the user-level worktree
+hooks in `~/.claude/settings.json` (see the bblaszkow README) and any
+symlinks into `~/.local/bin` or `~/.config/herdr-app/mods/`.
+
+To release, move `main` and put the release workspace on it:
+
+```
+jj bookmark set main -r <change>
+jj -R ~/projects/claude/bblaszkow-skills-release new main
+```
+
+Roll back with `jj -R ~/projects/claude/bblaszkow-skills-release new <older-change>`.
+Try an unreleased plugin in one session with
+`claude --plugin-dir plugins/<plugin>`.

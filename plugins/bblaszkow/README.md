@@ -43,9 +43,9 @@ See the [repo README](../../README.md) for adding the marketplace.
 
   `claude --worktree` at startup ignores plugin hooks, so to cover it too,
   add the same two hooks to `~/.claude/settings.json` pointing at
-  `<this-repo>/plugins/bblaszkow/scripts/worktree-{create,remove}.sh`. The
-  create script is idempotent, so the double fire from both sources is
-  harmless.
+  `plugins/bblaszkow/scripts/worktree-{create,remove}.sh` in the release
+  workspace (see the repo README). The create script is idempotent, so the
+  double fire from both sources is harmless.
 
   Requirements: `jj` (tested with 0.44), `git`, `jq`, `tar`.
 
