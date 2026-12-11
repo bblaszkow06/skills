@@ -71,6 +71,9 @@ recommended answer each. Facts are looked up by sub-agents instead of asked;
 decisions are left to the user. Ends when no open branches remain and the user
 confirms shared understanding.
 
+Inspired by Matt Pocock's
+[`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me).
+
 ### wtf
 
 User-invoked only (`/bb:wtf`). Tells the agent its last message did

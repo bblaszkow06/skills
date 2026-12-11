@@ -84,3 +84,7 @@ unpadded month, and a counter that starts at 0 each month (`v26.12.0`,
 Roll back with `jj -R ~/projects/claude/bblaszkow-skills-release new <older-change>`.
 Try an unreleased plugin in one session with
 `claude --plugin-dir plugins/<plugin>`.
+
+## License
+
+[MIT](LICENSE).
