@@ -13,6 +13,11 @@
       "name": "herdr-flow",
       "source": "./plugins/herdr-flow",
       "description": "Claude Code in Herdr: a session-start note with the hc address and the rule that other agents are not the user, plus a herdr skill with the current hc manual and Claude Code conventions."
+    },
+    {
+      "name": "bb-elixir",
+      "source": "./plugins/bb-elixir",
+      "description": "Elixir docs that describe the contract, not the code: a docs skill, a Mix-project session-start note to load it before code is written, and a reminder after edits that touch docs."
     }
   ],
   "description": "Bartosz Blaszkow's Claude Code skills."

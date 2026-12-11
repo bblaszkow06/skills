@@ -15,6 +15,10 @@ Personal Claude Code plugins, served from one marketplace
   address and the rule that other agents' messages are not the user, and a
   `herdr` skill that loads the current hc manual with Claude Code-specific
   rules.
+- **[bb-elixir](plugins/bb-elixir/README.md)**: Elixir docs that describe
+  the contract, not the code. A `docs` skill, a note in Mix projects to load
+  it (and `elixir-dev`'s skills) before code is written, and a reminder
+  after edits that touch docs.
 
 ## Layout
 
@@ -49,6 +53,7 @@ scripts shared between plugins are reached via `PATH`, not
 claude plugin marketplace add bblaszkow06/skills
 claude plugin install bb@bblaszkow-skills
 claude plugin install herdr-flow@bblaszkow-skills   # if you use Herdr
+claude plugin install bb-elixir@bblaszkow-skills    # if you write Elixir
 ```
 
 ## Local development and release

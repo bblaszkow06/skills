@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "bb-elixir",
+  "displayName": "bb-elixir",
+  "version": "0.1.0",
+  "description": "Elixir docs that describe the contract, not the code: a docs skill for @doc, @moduledoc and comments, a session-start note in Mix projects to load it (and elixir-dev's skills) before code is written, and a review reminder after edits that touch docs.",
+  "author": {
+    "name": "Bartosz Blaszkow"
+  },
+  "license": "MIT",
+  "keywords": [
+    "elixir",
+    "documentation",
+    "moduledoc",
+    "comments"
+  ]
+}

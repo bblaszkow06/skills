@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}\"/scripts/session-start.sh", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "if": "Edit(*.ex)", "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}\"/scripts/doc-reminder.py 2>/dev/null || true", "timeout": 10 },
+          { "type": "command", "if": "Edit(*.exs)", "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}\"/scripts/doc-reminder.py 2>/dev/null || true", "timeout": 10 },
+          { "type": "command", "if": "Write(*.ex)", "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}\"/scripts/doc-reminder.py 2>/dev/null || true", "timeout": 10 },
+          { "type": "command", "if": "Write(*.exs)", "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}\"/scripts/doc-reminder.py 2>/dev/null || true", "timeout": 10 }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "if": "Bash(*.ex*)", "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}\"/scripts/doc-reminder.py 2>/dev/null || true", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
