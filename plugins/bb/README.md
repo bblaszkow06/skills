@@ -1,8 +1,8 @@
 # bb
 
 General personal skills and hooks: jujutsu (jj) support, including worktree
-hooks that create jj workspaces, plus handoff, grill-me and wtf. Nothing here
-depends on Herdr.
+hooks that create jj workspaces, plus handoff, grill-me, wtf and
+resolve-conflicts. Nothing here depends on Herdr.
 
 ## Layout
 
@@ -79,3 +79,10 @@ Inspired by Matt Pocock's
 User-invoked only (`/bb:wtf`). Tells the agent its last message did
 not land and asks for a re-pitch with a little context, in ASD-STE100
 Simplified Technical English.
+
+### resolve-conflicts
+
+Model- or user-invoked (`/bb:resolve-conflicts`). Resolves conflict
+markers left by a merge, rebase or jj operation, keeping the changes from
+both sides and the current side's conventions, then runs `mix format` on
+each file and summarises what was kept from each side.

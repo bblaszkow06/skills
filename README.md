@@ -8,7 +8,8 @@ Personal Claude Code plugins, served from one marketplace
 - **[bb](plugins/bb/README.md)**: general skills and hooks.
   jujutsu (jj) support with worktree hooks that create jj workspaces,
   handoff for passing a session to a fresh agent, grill-me for stress-testing
-  a plan, and wtf for re-pitching a message that did not land. No Herdr
+  a plan, wtf for re-pitching a message that did not land, and
+  resolve-conflicts for merging both sides of conflict markers. No Herdr
   dependency.
 - **[herdr-flow](plugins/herdr-flow/README.md)**: Claude Code in
   [Herdr](https://herdr.dev). A session-start note with the session's hc
